@@ -6,7 +6,6 @@ import type { Logger } from '../utils/logger.js';
 
 export interface ExportOptions {
   destination: string;
-  target: string;
   overwrite: boolean;
   dryRun: boolean;
   logger: Logger;
@@ -78,8 +77,7 @@ export const exportAnytypeWorkspace = async (
   notes: SanitizedNote[],
   options: ExportOptions
 ): Promise<ExportStats> => {
-  const destination = path.resolve(options.destination);
-  const workspaceRoot = path.join(destination, options.target);
+  const workspaceRoot = path.resolve(options.destination);
 
   if (options.dryRun) {
     const attachmentCount = notes.reduce((total, note) => total + note.attachments.length, 0);
@@ -90,8 +88,7 @@ export const exportAnytypeWorkspace = async (
     };
   }
 
-  await ensureDestination(destination, options.overwrite);
-  await mkdir(workspaceRoot, { recursive: true });
+  await ensureDestination(workspaceRoot, options.overwrite);
 
   let attachmentsWritten = 0;
   for (const note of notes) {

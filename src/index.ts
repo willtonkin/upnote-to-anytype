@@ -10,7 +10,6 @@ import type { CliOptions } from './types.js';
 import { createLogger } from './utils/logger.js';
 
 const DEFAULT_DESTINATION = 'scratch/output';
-const DEFAULT_TARGET = './anytype-export';
 
 const program = new Command();
 
@@ -18,7 +17,6 @@ program
   .name('upnote-to-anytype')
   .description('Convert an exported UpNote archive into an Anytype-ready workspace.')
   .requiredOption('--input <path>', 'Path to the UpNote .zip or folder export')
-  .option('--target <path>', 'Folder inside the Anytype vault that receives content', DEFAULT_TARGET)
   .option(
     '--destination <path>',
     'Absolute or relative path where the workspace is staged',
@@ -31,7 +29,6 @@ program
 const toCliOptions = (raw: Record<string, unknown>): CliOptions => {
   return {
     input: String(raw.input),
-    target: String(raw.target ?? DEFAULT_TARGET),
     destination: String(raw.destination ?? DEFAULT_DESTINATION),
     overwrite: Boolean(raw.overwrite),
     dryRun: Boolean(raw.dryRun),
@@ -53,7 +50,6 @@ const run = async (): Promise<void> => {
 
   const stats = await exportAnytypeWorkspace(sanitized.notes, {
     destination: path.resolve(options.destination),
-    target: options.target,
     overwrite: options.overwrite,
     dryRun: options.dryRun,
     logger

@@ -50,7 +50,6 @@ export interface SanitizeResult {
 
 export interface CliOptions {
   input: string;
-  target: string;
   destination: string;
   overwrite: boolean;
   dryRun: boolean;

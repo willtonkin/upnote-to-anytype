@@ -6,7 +6,7 @@ CLI for converting sanitized UpNote exports into Anytype-ready workspaces.
 
 ```bash
 npm install
-npm run dev -- --input fixtures/sample.zip --target ./exports --destination scratch/demo --overwrite
+npm run dev -- --input fixtures/sample.zip --destination scratch/demo --overwrite
 ```
 
 ## Exporting from UpNote

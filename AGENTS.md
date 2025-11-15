@@ -12,15 +12,14 @@ This terminal app ingests an exported UpNote archive, sanitizes every note, and 
 
 ## Build, Test, and Development Commands
 - `npm install` — install dependencies (Node 20+). Run after cloning or pulling lockfile changes.
-- `npm run dev -- --input fixtures/sample.zip --target ./exports --destination scratch/demo --overwrite` — execute the CLI locally against a fixture using the same flags exposed to end users.
+- `npm run dev -- --input fixtures/sample.zip --destination scratch/demo --overwrite` — execute the CLI locally against a fixture using the same flags exposed to end users.
 - `npm run build` — compile TypeScript to ESM in `dist/` for distribution.
 - `npm test` — run the Vitest suite; add `--runInBand` when debugging filesystem-sensitive specs.
 - `npm run lint` — run ESLint + Prettier; append `-- --fix` before committing.
 
 ## CLI Options
 - `--input` (required): path to the UpNote `.zip` or directory export.
-- `--target`: folder inside the Anytype vault root that receives sanitized content (default `./anytype-export`).
-- `--destination`: absolute or relative path where the processed Obsidian-style tree is written; must be empty unless `--overwrite` is passed.
+- `--destination`: absolute or relative path where the processed Obsidian-style tree is written; the CLI writes directly inside this directory, which must be empty unless `--overwrite` is passed.
 - `--overwrite`: allow the CLI to delete the destination directory before writing; without it we fail fast to prevent accidental data loss.
 - `--dry-run`: compose the conversion plan, log detected duplicates, and exit without touching disk.
 - `--verbose`: surface per-file actions, applied sanitizers, and link rewrites to aid debugging.

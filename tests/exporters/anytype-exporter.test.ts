@@ -37,7 +37,6 @@ describe('exporters/anytype-exporter', () => {
     const destination = await mkdtemp(path.join(tmpdir(), 'upnote-anytype-'));
     const stats = await exportAnytypeWorkspace([sampleNote], {
       destination,
-      target: 'vault',
       dryRun: false,
       overwrite: true,
       logger: noopLogger
@@ -45,7 +44,7 @@ describe('exporters/anytype-exporter', () => {
 
     expect(stats.notes).toBe(1);
     expect(stats.attachments).toBe(1);
-    const notePath = path.join(destination, 'vault', 'alpha', 'alpha-note.md');
+    const notePath = path.join(destination, 'alpha', 'alpha-note.md');
     const contents = await readFile(notePath, 'utf8');
     expect(contents).toContain('Alpha Note');
 
@@ -56,14 +55,13 @@ describe('exporters/anytype-exporter', () => {
     const destination = await mkdtemp(path.join(tmpdir(), 'upnote-anytype-dry-'));
     const stats = await exportAnytypeWorkspace([sampleNote], {
       destination,
-      target: 'vault',
       dryRun: true,
       overwrite: false,
       logger: noopLogger
     });
 
     expect(stats.notes).toBe(1);
-    expect(stats.destination).toContain('vault');
+    expect(stats.destination).toBe(destination);
 
     await rm(destination, { recursive: true, force: true });
   });
