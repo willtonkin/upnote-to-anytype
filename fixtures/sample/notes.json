@@ -1,0 +1,46 @@
+{
+  "notes": [
+    {
+      "id": "note-1",
+      "title": "Daily Journal 01/01",
+      "content": "<h1>Daily Journal</h1><p>Welcome to the notebook.</p><p>See [[Recipe Idea]] for dinner.</p>",
+      "tags": ["journal", "daily"],
+      "folder": ["Journal"],
+      "attachments": [
+        {
+          "name": "diagram 1.png",
+          "mimeType": "image/png",
+          "data": "ZGlhZ3JhbSBwbGFjZWhvbGRlciBhdHRhY2htZW50"
+        }
+      ],
+      "createdAt": "2024-01-01T13:00:00.000Z",
+      "updatedAt": "2024-01-02T10:00:00.000Z"
+    },
+    {
+      "id": "note-2",
+      "title": "Recipe Idea",
+      "content": "<p>Make fresh pasta.</p><p>Remember to ping [[Daily Journal 01/01]].</p>",
+      "tags": ["cooking"],
+      "folder": ["Projects", "Recipes"],
+      "attachments": [
+        {
+          "name": "shopping list.txt",
+          "mimeType": "text/plain",
+          "data": "c2Vjb25kIGF0dGFjaG1lbnQgZmlsZQ=="
+        }
+      ],
+      "createdAt": "2024-01-05T09:30:00.000Z",
+      "updatedAt": "2024-01-05T10:15:00.000Z"
+    },
+    {
+      "id": "note-3",
+      "title": "Daily Journal 01/01",
+      "content": "Duplicate title referencing [Recipe Idea](Recipe%20Idea.md).",
+      "tags": [],
+      "folder": [],
+      "attachments": [],
+      "createdAt": "2024-01-03T09:00:00.000Z",
+      "updatedAt": "2024-01-04T11:00:00.000Z"
+    }
+  ]
+}
