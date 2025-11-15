@@ -66,7 +66,10 @@ const buildLookup = (notes: SanitizedNote[]): Map<string, string> => {
   const lookup = new Map<string, string>();
   for (const [key, values] of rawEntries) {
     if (values.size === 1) {
-      lookup.set(key, values.values().next().value);
+      const [value] = values;
+      if (value) {
+        lookup.set(key, value);
+      }
     }
   }
 
