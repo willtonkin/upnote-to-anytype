@@ -13,7 +13,7 @@
     "lint": "eslint .",
     "test": "vitest",
     "typecheck": "tsc --noEmit",
-    "update-fixtures": "cd fixtures/sample && zip -q ../sample.zip notes.json"
+    "update-fixtures": "cd fixtures/sample && zip -qr ../sample.zip ."
   },
   "files": [
     "dist"
@@ -30,7 +30,8 @@
   "license": "MIT",
   "dependencies": {
     "adm-zip": "^0.5.12",
-    "commander": "^12.1.0"
+    "commander": "^12.1.0",
+    "gray-matter": "^4.0.3"
   },
   "devDependencies": {
     "@types/adm-zip": "^0.5.7",

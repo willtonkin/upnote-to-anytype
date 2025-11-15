@@ -31,5 +31,6 @@ npm run dev -- --input fixtures/sample.zip --destination scratch/demo --overwrit
 
 ## Fixtures
 
-Synthetic fixtures live in `fixtures/`. `fixtures/sample.zip` mirrors the contents of
-`fixtures/sample/notes.json` and demonstrates the expected archive format consumed by the parser.
+Synthetic fixtures live in `fixtures/`. `fixtures/sample/` mirrors an UpNote Markdown export (folders
+of `.md` files with sibling `<note>.assets/` attachment directories) and `fixtures/sample.zip` is the
+compressed variant consumed by the parser smoke tests.

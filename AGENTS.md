@@ -1,10 +1,10 @@
 # Repository Guidelines
 
-This terminal app ingests an exported UpNote archive, sanitizes every note, and stages an Anytype-ready workspace. Keep changes incremental so the sanitization rules remain auditable.
+This terminal app ingests an exported UpNote archive (a folder of Markdown files, optionally zipped), sanitizes every note, and stages an Anytype-ready workspace. Keep changes incremental so the sanitization rules remain auditable.
 
 ## Project Structure & Module Organization
 - `src/index.ts` bootstraps the CLI (argument parsing, logging setup) and hands control to the conversion pipeline.
-- `src/parsers/` reads the UpNote `.zip` or directory export and normalizes metadata into plain objects.
+- `src/parsers/` walks the UpNote `.zip` or directory export (which mirrors an Obsidian-style folder of Markdown files plus attachments) and normalizes metadata into plain objects.
 - `src/sanitizers/` holds the redaction and content cleanup utilities (HTML stripping, attachment renaming, emoji normalization).
 - `src/exporters/` maps sanitized objects into Anytype collections and writes them under `scratch/`.
 - `fixtures/` stores redactable sample exports plus Anytype templates for regression testing; keep personal notes out of Git.
@@ -18,7 +18,7 @@ This terminal app ingests an exported UpNote archive, sanitizes every note, and 
 - `npm run lint` — run ESLint + Prettier; append `-- --fix` before committing.
 
 ## CLI Options
-- `--input` (required): path to the UpNote `.zip` or directory export.
+- `--input` (required): path to the UpNote `.zip` or directory export folder containing raw Markdown notes.
 - `--destination`: absolute or relative path where the processed Obsidian-style tree is written; the CLI writes directly inside this directory, which must be empty unless `--overwrite` is passed.
 - `--overwrite`: allow the CLI to delete the destination directory before writing; without it we fail fast to prevent accidental data loss.
 - `--dry-run`: compose the conversion plan, log detected duplicates, and exit without touching disk.
